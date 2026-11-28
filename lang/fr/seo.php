@@ -57,6 +57,7 @@ return [
         'target' => 'Nouvelle adresse : /new-page ou https://example.com/page. /new/* garde la fin du chemin. Laisser vide pour 410.',
         'csv' => 'Une redirection par ligne : de,vers ou de,vers,code. Virgules, points-virgules ou tabulations ; une ligne d’en-tête est ignorée.',
         'robots' => 'Vide — la page est indexée normalement.',
+        'canonical' => 'Si le même contenu existe à une autre adresse, indiquez la principale : https://example.com/page ou /page. Vaut pour toutes les langues. Vide : l’adresse de la page elle-même.',
     ],
     'templates' => [
         'any' => 'Tous les modules sans modèle propre',

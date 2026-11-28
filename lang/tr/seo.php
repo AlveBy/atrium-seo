@@ -57,6 +57,7 @@ return [
         'target' => 'Yeni adres: /new-page veya https://example.com/page. /new/* yolun geri kalanını korur. 410 için boş bırakın.',
         'csv' => 'Satır başına bir yönlendirme: nereden,nereye veya nereden,nereye,kod. Virgül, noktalı virgül veya sekme; başlık satırı atlanır.',
         'robots' => 'Boş — sayfa her zamanki gibi dizine eklenir.',
+        'canonical' => 'Aynı içerik başka bir adreste de varsa asıl adresi yazın: https://example.com/page veya /page. Tüm diller için geçerlidir. Boş: sayfanın kendi adresi.',
     ],
     'templates' => [
         'any' => 'Kendi şablonu olmayan tüm modüller',

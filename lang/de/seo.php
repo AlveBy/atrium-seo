@@ -57,6 +57,7 @@ return [
         'target' => 'Neue Adresse: /new-page oder https://example.com/page. /new/* behält den Rest des Pfads. Für 410 leer lassen.',
         'csv' => 'Eine Weiterleitung pro Zeile: von,nach oder von,nach,Code. Komma, Semikolon oder Tabulator; eine Kopfzeile wird übersprungen.',
         'robots' => 'Leer — die Seite wird wie üblich indexiert.',
+        'canonical' => 'Gibt es denselben Inhalt unter einer anderen Adresse, nennen Sie die Hauptadresse: https://example.com/page oder /page. Gilt für alle Sprachen. Leer: die Adresse der Seite selbst.',
     ],
     'templates' => [
         'any' => 'Alle Module ohne eigene Vorlage',

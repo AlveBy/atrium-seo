@@ -57,6 +57,7 @@ return [
         'target' => 'Nuovo indirizzo: /new-page o https://example.com/page. /new/* conserva il resto del percorso. Per 410 lasciare vuoto.',
         'csv' => 'Un reindirizzamento per riga: da,a oppure da,a,codice. Virgole, punti e virgola o tabulazioni; la riga di intestazione viene saltata.',
         'robots' => 'Vuoto — la pagina viene indicizzata come al solito.',
+        'canonical' => 'Se lo stesso contenuto si trova a un altro indirizzo, indica quello principale: https://example.com/page o /page. Vale per tutte le lingue. Vuoto: l’indirizzo della pagina stessa.',
     ],
     'templates' => [
         'any' => 'Tutti i moduli senza un modello proprio',

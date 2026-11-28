@@ -57,6 +57,7 @@ return [
         'target' => 'Dirección nueva: /new-page o https://example.com/page. /new/* conserva el resto de la ruta. Para 410, déjelo vacío.',
         'csv' => 'Una redirección por línea: desde,hacia o desde,hacia,código. Comas, punto y coma o tabulaciones; la línea de encabezado se omite.',
         'robots' => 'Vacío — la página se indexa como siempre.',
+        'canonical' => 'Si el mismo contenido está en otra dirección, indique la principal: https://example.com/page o /page. Se aplica a todos los idiomas. Vacío: la dirección de la propia página.',
     ],
     'templates' => [
         'any' => 'Todos los módulos sin plantilla propia',

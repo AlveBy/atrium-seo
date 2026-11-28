@@ -57,6 +57,7 @@ return [
         'target' => '新地址：/new-page 或 https://example.com/page。/new/* 保留路径的其余部分。410 时留空。',
         'csv' => '每行一个重定向：来源,目标 或 来源,目标,状态码。逗号、分号或制表符均可；标题行会被跳过。',
         'robots' => '留空则页面照常被索引。',
+        'canonical' => '如果相同内容还存在于其他地址，请指定主地址：https://example.com/page 或 /page。适用于所有语言。留空则使用页面自身的地址。',
     ],
     'templates' => [
         'any' => '所有没有自己模板的模块',

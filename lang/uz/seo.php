@@ -57,6 +57,7 @@ return [
         'target' => 'Yangi manzil: /new-page yoki https://example.com/page. /new/* yo‘lning qolgan qismini saqlaydi. 410 uchun bo‘sh qoldiring.',
         'csv' => 'Har satrda bitta yo‘naltirish: qayerdan,qayerga yoki qayerdan,qayerga,kod. Vergul, nuqtali vergul yoki tabulyatsiya; sarlavha satri o‘tkazib yuboriladi.',
         'robots' => 'Bo‘sh — sahifa odatdagidek indekslanadi.',
+        'canonical' => 'Xuddi shu mazmun boshqa manzilda ham bo‘lsa, asosiysini ko‘rsating: https://example.com/page yoki /page. Barcha tillarga tegishli. Bo‘sh: sahifaning o‘z manzili.',
     ],
     'templates' => [
         'any' => 'O‘z shabloni bo‘lmagan barcha modullar',

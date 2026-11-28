@@ -57,6 +57,7 @@ return [
         'target' => 'Endereço novo: /new-page ou https://example.com/page. /new/* mantém o resto do caminho. Para 410, deixe vazio.',
         'csv' => 'Um redirecionamento por linha: de,para ou de,para,código. Vírgulas, ponto e vírgula ou tabulação; a linha de cabeçalho é ignorada.',
         'robots' => 'Vazio — a página é indexada normalmente.',
+        'canonical' => 'Se o mesmo conteúdo está em outro endereço, informe o principal: https://example.com/page ou /page. Vale para todos os idiomas. Vazio: o endereço da própria página.',
     ],
     'templates' => [
         'any' => 'Todos os módulos sem modelo próprio',

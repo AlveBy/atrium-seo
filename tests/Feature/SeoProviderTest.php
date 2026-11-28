@@ -11,6 +11,7 @@ namespace Atrium\Seo\Tests\Feature;
 
 use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Fields\SelectField;
+use Atrium\Admin\Fields\TextField;
 use Atrium\Admin\Models\SeoMeta;
 use Atrium\Catalog\Models\Product;
 use Atrium\Faq\Models\Category;
@@ -102,23 +103,30 @@ final class SeoProviderTest extends TestCase
         $this->assertSame('<!-- x -->'.PHP_EOL.'<meta name="robots" content="noindex, follow">'.PHP_EOL, Hook::apply('atrium.head', '<!-- x -->'.PHP_EOL));
     }
 
-    public function test_the_robots_field_is_added_to_the_seo_fields_after_the_others(): void
+    public function test_the_robots_and_canonical_fields_are_added_to_the_seo_fields_after_the_others(): void
     {
-        $expected = SelectField::make('seo_robots')
+        $robots = SelectField::make('seo_robots')
             ->label(__('atrium-seo::seo.fields.robots'))
             ->hint(__('atrium-seo::seo.hints.robots'))
             ->options(Robots::options())
             ->clearable()
+            ->toArray();
+        $canonical = TextField::make('seo_canonical_url')
+            ->label(__('atrium-seo::seo.fields.canonical'))
+            ->hint(__('atrium-seo::seo.hints.canonical'))
+            ->maxLength(255)
+            ->rules(['regex:#^(https?://|/)\S*$#i'])
             ->toArray();
         $first = SelectField::make('a');
         $second = SelectField::make('b');
 
         $fields = Hook::apply('atrium.seo.fields', [$first, $second]);
 
-        $this->assertCount(3, $fields);
+        $this->assertCount(4, $fields);
         $this->assertSame($first, $fields[0]);
         $this->assertSame($second, $fields[1]);
-        $this->assertSame($expected, $fields[2]->toArray());
+        $this->assertSame($robots, $fields[2]->toArray());
+        $this->assertSame($canonical, $fields[3]->toArray());
     }
 
     public function test_a_record_closed_to_search_engines_leaves_the_sitemap_through_the_filter(): void

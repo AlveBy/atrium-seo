@@ -57,6 +57,7 @@ return [
         'target' => 'The new address: /new-page or https://example.com/page. /new/* keeps the rest of the path. Empty for 410.',
         'csv' => 'One redirect per line: source,target or source,target,status. Commas, semicolons or tabs; a header line is skipped.',
         'robots' => 'Empty: the page is indexed as usual.',
+        'canonical' => 'When the same content lives at another address, name the main one: https://example.com/page or /page. Applies to every language. Empty: the page’s own address.',
     ],
     'templates' => [
         'any' => 'Every module without its own template',

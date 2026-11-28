@@ -135,7 +135,8 @@ final class MetaResolver
             $texts ? trim((string) $meta->keywords) : '',
             self::absolute(MediaUrl::to($meta->og_image)),
             $meta->robots ?: null,
-            $meta->canonical_url ?: null,
+            // A path of the site goes out as a full address: og:url needs one.
+            self::absolute($meta->canonical_url),
         );
     }
 

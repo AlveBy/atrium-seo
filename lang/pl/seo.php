@@ -57,6 +57,7 @@ return [
         'target' => 'Nowy adres: /new-page lub https://example.com/page. /new/* zachowuje resztę ścieżki. Dla 410 zostaw puste.',
         'csv' => 'Jedno przekierowanie w wierszu: skąd,dokąd lub skąd,dokąd,kod. Przecinki, średniki lub tabulatory; wiersz nagłówka zostanie pominięty.',
         'robots' => 'Puste — strona jest indeksowana jak zwykle.',
+        'canonical' => 'Jeśli ta sama treść jest pod innym adresem, podaj główny: https://example.com/page lub /page. Dotyczy wszystkich języków. Puste: adres samej strony.',
     ],
     'templates' => [
         'any' => 'Wszystkie moduły bez własnego szablonu',

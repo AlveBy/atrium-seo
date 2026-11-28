@@ -11,13 +11,17 @@ namespace Atrium\Seo;
 
 use Atrium\Admin\Facades\Hook;
 use Atrium\Admin\Fields\SelectField;
+use Atrium\Admin\Fields\TextField;
 use Atrium\Admin\Modules\Modules;
+use Atrium\Admin\Support\ContentLanguages;
 use Atrium\Admin\Support\Sitemap;
+use Atrium\Admin\Support\Sites;
 use Atrium\Seo\Console\CheckCommand;
 use Atrium\Seo\Console\ImportRedirectsCommand;
 use Atrium\Seo\Http\Middleware\HandleRedirects;
 use Atrium\Seo\IndexNow\IndexNow;
 use Atrium\Seo\IndexNow\RecordSaved;
+use Atrium\Seo\Meta\MetaResolver;
 use Atrium\Seo\Meta\Templates;
 use Atrium\Seo\Models\PageMeta;
 use Atrium\Seo\Models\Redirect;
@@ -70,7 +74,8 @@ final class SeoServiceProvider extends ServiceProvider
         config(['atrium.seo.title_suffix' => '']);
 
         Hook::filter('atrium.head', static fn (string $html): string => $html.view('atrium-seo::head')->render());
-        Hook::filter('atrium.seo.fields', static fn (array $fields): array => [...$fields, self::robotsField()]);
+        Hook::filter('atrium.seo.fields', static fn (array $fields): array => [...$fields, self::robotsField(), self::canonicalField()]);
+        Hook::filter('atrium.seo.preview', static fn (array $preview, ?string $model): array => self::preview($preview, (string) $model));
         Hook::filter('atrium.sitemap.entries', RecordEntries::class);
         Hook::filter('atrium.admin.menu', static fn (array $menu): array => self::menu($menu));
         Hook::on('atrium.record.saved', RecordSaved::class);
@@ -105,6 +110,48 @@ final class SeoServiceProvider extends ServiceProvider
             ->hint(__('atrium-seo::seo.hints.robots'))
             ->options(Robots::options())
             ->clearable();
+    }
+
+    private static function canonicalField(): TextField
+    {
+        return TextField::make('seo_canonical_url')
+            ->label(__('atrium-seo::seo.fields.canonical'))
+            ->hint(__('atrium-seo::seo.hints.canonical'))
+            // The column of a record's meta; a full address or a path of the site.
+            ->maxLength(255)
+            ->rules(['regex:#^(https?://|/)\S*$#i']);
+    }
+
+    /**
+     * What this module puts around a record's title and description, for the
+     * preview on the record's form: its templates per language, the site's
+     * picture for sharing.
+     *
+     * @param  array<string,mixed>  $preview
+     * @return array<string,mixed>
+     */
+    private static function preview(array $preview, string $model): array
+    {
+        $site = app(Sites::class)->current();
+        $templates = app(Templates::class);
+        $patterns = [];
+
+        foreach (app(ContentLanguages::class)->codes() as $language) {
+            $patterns[$language] = [
+                'title' => $templates->for($model, 'title', $language, $site),
+                'description' => $templates->for($model, 'description', $language, $site),
+            ];
+        }
+
+        return [
+            ...$preview,
+            'patterns' => $patterns,
+            // The templates carry the site's name themselves.
+            'titleSuffix' => '',
+            'ownTextsInDefaultLanguageOnly' => true,
+            'image' => MetaResolver::defaultImage($site),
+            'titleLimit' => config()->integer('atrium-seo.check.title_max'),
+        ];
     }
 
     /**
