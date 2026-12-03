@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 return [
     'module' => 'SEO',
-    'menu' => 'SEO',
     'modules' => [
         'issues' => 'Controllo SEO',
         'redirects' => 'Reindirizzamenti',

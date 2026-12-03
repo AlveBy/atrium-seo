@@ -77,7 +77,6 @@ final class SeoServiceProvider extends ServiceProvider
         Hook::filter('atrium.seo.fields', static fn (array $fields): array => [...$fields, self::robotsField(), self::canonicalField()]);
         Hook::filter('atrium.seo.preview', static fn (array $preview, ?string $model): array => self::preview($preview, (string) $model));
         Hook::filter('atrium.sitemap.entries', RecordEntries::class);
-        Hook::filter('atrium.admin.menu', static fn (array $menu): array => self::menu($menu));
         Hook::on('atrium.record.saved', RecordSaved::class);
 
         View::composer('atrium-theme::layout', ThemeLayoutComposer::class);
@@ -152,37 +151,6 @@ final class SeoServiceProvider extends ServiceProvider
             'image' => MetaResolver::defaultImage($site),
             'titleLimit' => config()->integer('atrium-seo.check.title_max'),
         ];
-    }
-
-    /**
-     * The module's screens as one group of the menu, the check first.
-     *
-     * @param  array<int,array<string,mixed>>  $menu
-     * @return array<int,array<string,mixed>>
-     */
-    public static function menu(array $menu): array
-    {
-        $order = array_flip(['seo_issues', 'seo_redirects', 'seo_not_found', 'seo_redirect_imports', 'seo_pages', 'seo_templates']);
-        $children = [];
-        $at = count($menu);
-
-        foreach ($menu as $index => $item) {
-            if (preg_match('/^admin\.(seo_[a-z_]+)\.index$/', (string) ($item['route'] ?? ''), $m) && isset($order[$m[1]])) {
-                $children[$order[$m[1]]] = $item;
-                $at = min($at, $index);
-                unset($menu[$index]);
-            }
-        }
-
-        if ($children === []) {
-            return $menu;
-        }
-
-        ksort($children);
-        $group = ['label' => 'atrium-seo::seo.menu', 'icon' => 'search', 'children' => array_values($children)];
-        array_splice($menu, $at, 0, [$group]);
-
-        return $menu;
     }
 
     /**

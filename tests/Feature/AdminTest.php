@@ -18,7 +18,6 @@ use Atrium\Seo\Models\NotFound;
 use Atrium\Seo\Models\PageMeta;
 use Atrium\Seo\Models\Template;
 use Atrium\Seo\Robots;
-use Atrium\Seo\SeoServiceProvider;
 use Atrium\Seo\Tests\TestCase;
 use Inertia\Testing\AssertableInertia;
 
@@ -30,32 +29,16 @@ final class AdminTest extends TestCase
     public function test_the_screens_are_one_group_of_the_menu_the_check_first(): void
     {
         $menu = app(Menu::class)->items($this->admin());
-        $groups = array_values(array_filter($menu, static fn (array $item): bool => ($item['label'] ?? '') === __('atrium-seo::seo.menu')));
+        $groups = array_values(array_filter($menu, static fn (array $item): bool => ($item['key'] ?? '') === 'seo'));
 
         $this->assertCount(1, $groups);
+        $this->assertSame(__('atrium-seo::seo.module'), $groups[0]['label']);
+        $this->assertSame('search', $groups[0]['icon']);
         $this->assertSame([
             'admin.seo_issues.index', 'admin.seo_redirects.index', 'admin.seo_not_found.index',
             'admin.seo_redirect_imports.index', 'admin.seo_pages.index', 'admin.seo_templates.index',
         ], array_column($groups[0]['children'], 'route'));
         $this->assertSame([], array_filter($menu, static fn (array $item): bool => str_starts_with((string) ($item['route'] ?? ''), 'admin.seo_')));
-    }
-
-    public function test_the_group_takes_the_place_of_its_first_screen(): void
-    {
-        $menu = [
-            ['label' => 'Dashboard', 'route' => 'admin.dashboard'],
-            ['label' => 'Templates', 'route' => 'admin.seo_templates.index'],
-            ['label' => 'Products', 'route' => 'admin.catalog_products.index'],
-            ['label' => 'Check', 'route' => 'admin.seo_issues.index'],
-        ];
-
-        $grouped = SeoServiceProvider::menu($menu);
-
-        $this->assertSame(['Dashboard', 'atrium-seo::seo.menu', 'Products'], array_column($grouped, 'label'));
-        $this->assertSame(['Check', 'Templates'], array_column($grouped[1]['children'], 'label'));
-
-        // A menu without the module's screens stays as it is.
-        $this->assertSame([$menu[0], $menu[2]], SeoServiceProvider::menu([$menu[0], $menu[2]]));
     }
 
     public function test_the_settings_are_saved_per_site(): void

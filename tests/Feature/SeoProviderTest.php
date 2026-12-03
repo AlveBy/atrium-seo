@@ -38,8 +38,8 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\View\View as ViewInstance;
 
 /**
- * What the module wires into the app: bindings, publishing, hooks, the
- * menu and the markup it takes over from the FAQ and the reviews.
+ * What the module wires into the app: bindings, publishing, hooks and the
+ * markup it takes over from the FAQ and the reviews.
  */
 final class SeoProviderTest extends TestCase
 {
@@ -91,7 +91,7 @@ final class SeoProviderTest extends TestCase
 
         $this->assertContains('atrium:seo:check', $commands);
         $this->assertContains('atrium:seo:redirects:import', $commands);
-        $this->assertNotSame('atrium-seo::seo.menu', __('atrium-seo::seo.menu'));
+        $this->assertNotSame('atrium-seo::seo.module', __('atrium-seo::seo.module'));
         $this->assertTrue(View::exists('atrium-seo::head'));
     }
 
@@ -139,40 +139,6 @@ final class SeoProviderTest extends TestCase
         $brochure->seoMeta()->create(['robots' => Robots::NOINDEX]);
         $this->assertSame([], Hook::apply('atrium.sitemap.entries', $entries, $brochure->fresh()));
         $this->assertSame(1, SeoMeta::query()->count());
-    }
-
-    public function test_the_screens_of_the_module_become_one_group_of_the_menu(): void
-    {
-        $menu = [
-            ['label' => 'Dashboard', 'route' => 'admin.dashboard'],
-            ['label' => 'Pages', 'route' => 'admin.seo_pages.index'],
-            ['label' => 'Close', 'separator' => true],
-            ['label' => 'Other', 'route' => 'admin.seo_other.index'],
-            ['label' => 'Odd', 'route' => 5],
-            ['label' => 'Redirects', 'route' => 'admin.seo_redirects.index'],
-            ['label' => 'Prefixed', 'route' => 'xadmin.seo_issues.index'],
-            ['label' => 'Suffixed', 'route' => 'admin.seo_issues.index.extra'],
-            ['label' => 'Products', 'route' => 'admin.catalog_products.index'],
-        ];
-
-        $this->assertSame([
-            $menu[0],
-            ['label' => 'atrium-seo::seo.menu', 'icon' => 'search', 'children' => [$menu[5], $menu[1]]],
-            $menu[2], $menu[3], $menu[4], $menu[6], $menu[7], $menu[8],
-        ], array_values(SeoServiceProvider::menu($menu)));
-
-        $this->assertSame(
-            array_values(SeoServiceProvider::menu($menu)),
-            Hook::apply('atrium.admin.menu', $menu),
-        );
-    }
-
-    public function test_a_menu_that_has_only_the_modules_screens_becomes_the_group_alone(): void
-    {
-        $menu = SeoServiceProvider::menu([['label' => 'Templates', 'route' => 'admin.seo_templates.index']]);
-
-        $this->assertSame([['label' => 'atrium-seo::seo.menu', 'icon' => 'search', 'children' => [['label' => 'Templates', 'route' => 'admin.seo_templates.index']]]], $menu);
-        $this->assertSame([], SeoServiceProvider::menu([]));
     }
 
     public function test_the_sitemap_is_rebuilt_whenever_a_page_or_a_redirect_is_saved_or_deleted(): void

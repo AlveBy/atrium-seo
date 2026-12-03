@@ -43,6 +43,6 @@ final class NotInstalledTest extends TestCase
     {
         $menu = app(Menu::class)->items($this->admin());
 
-        $this->assertSame([], array_filter($menu, static fn (array $item): bool => in_array($item['label'] ?? '', ['atrium-seo::seo.menu', __('atrium-seo::seo.menu')], true)));
+        $this->assertSame([], array_filter($menu, static fn (array $item): bool => ($item['key'] ?? null) === 'seo' || str_starts_with((string) ($item['route'] ?? ''), 'admin.seo_')));
     }
 }
