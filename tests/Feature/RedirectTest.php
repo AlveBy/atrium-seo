@@ -178,7 +178,7 @@ final class RedirectTest extends TestCase
         $this->actingAs($this->admin(), 'admin')
             ->post('/admin/seo_redirects', ['source' => '/b', 'target' => '/c', 'status' => 301, 'active' => true])
             ->assertSessionHasNoErrors()
-            ->assertRedirect(route('admin.seo_redirects.index'));
+            ->assertRedirect(route('admin.seo_redirects.edit', Redirect::query()->where('source', '/b')->sole()));
 
         // A switched-off redirect closes no loop: it does not work.
         $this->post('/admin/seo_redirects', ['source' => '/c', 'target' => '/a', 'status' => 301, 'active' => false])
